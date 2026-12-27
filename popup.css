@@ -1,0 +1,2688 @@
+/* popup.css — تصميم عصري وخفيف بدون مكتبات خارجية */
+
+:root {
+  --bg: #0f172a;
+  --bg-elevated: #1e293b;
+  --bg-input: #0b1220;
+  --border: rgba(148, 163, 184, 0.18);
+  --border-focus: #6366f1;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --danger: #f87171;
+  --radius: 12px;
+  --transition: 160ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 370px;
+  background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* الهيدر */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.brand-tag {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a5b4fc;
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: var(--success);
+  transition: color var(--transition);
+}
+
+.app.is-disabled .brand-subtitle {
+  color: var(--text-muted);
+}
+
+.app.is-disabled .mode-bar,
+.app.is-disabled .card,
+.app.is-disabled .divider-row {
+  opacity: 0.65;
+}
+
+/* زر التفعيل / التعطيل */
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-track {
+  width: 44px;
+  height: 24px;
+  background: #334155;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  position: relative;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f8fafc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: transform var(--transition);
+}
+
+.toggle input:checked + .toggle-track {
+  background: linear-gradient(135deg, var(--accent), #14b8a6);
+  border-color: transparent;
+}
+
+.toggle input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(-20px);
+}
+
+.toggle input:focus-visible + .toggle-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* صف خيار التصحيح التلقائي أثناء الكتابة */
+.auto-fix-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.auto-fix-row:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  background: rgba(30, 41, 59, 0.95);
+}
+
+.auto-fix-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.auto-fix-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.auto-fix-desc {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.toggle-sm .toggle-track {
+  width: 38px;
+  height: 21px;
+}
+
+.toggle-sm .toggle-thumb {
+  width: 15px;
+  height: 15px;
+}
+
+.toggle-sm input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(-17px);
+}
+
+/* شريط اختيار الوضع */
+.mode-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.mode-btn:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.mode-btn.active {
+  background: var(--accent-soft);
+  color: #c7d2fe;
+  box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.35);
+}
+
+/* بطاقات الإدخال والإخراج */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color var(--transition), opacity var(--transition);
+}
+
+.card:focus-within {
+  border-color: var(--border-focus);
+}
+
+.output-card {
+  background: rgba(30, 41, 59, 0.78);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.char-count {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.mini-btn {
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.6);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.mini-btn:hover {
+  background: rgba(99, 102, 241, 0.18);
+  color: #ffffff;
+  border-color: rgba(99, 102, 241, 0.45);
+}
+
+.mini-btn.danger:hover {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.text-area {
+  width: 100%;
+  resize: vertical;
+  min-height: 78px;
+  max-height: 180px;
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.text-area::placeholder {
+  color: #64748b;
+}
+
+.text-area:focus {
+  border-color: rgba(99, 102, 241, 0.55);
+}
+
+.text-area.output {
+  background: rgba(11, 18, 32, 0.65);
+  color: #e2e8f0;
+}
+
+/* صف مؤشر الاتجاه وزر التبديل */
+.divider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.direction-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+.direction-pill.active {
+  color: #e2e8f0;
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.direction-pill.active .pill-dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.swap-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: #cbd5e1;
+  font-size: 14px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background var(--transition), transform var(--transition), border-color var(--transition);
+}
+
+.swap-btn:hover {
+  background: var(--accent-soft);
+  border-color: rgba(99, 102, 241, 0.45);
+  color: #ffffff;
+  transform: rotate(180deg);
+}
+
+/* زر النسخ */
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  cursor: pointer;
+  transition: transform var(--transition), opacity var(--transition), background var(--transition);
+}
+
+.copy-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.copy-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.copy-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.copy-btn.copied {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.copy-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* التذييل */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.shortcut-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 3px 6px;
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.shortcut-chip:hover {
+  background: rgba(148, 163, 184, 0.08);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.omnibox-hint {
+  cursor: default;
+}
+
+.omnibox-hint:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.shortcut-chip kbd {
+  direction: ltr;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+.privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.privacy-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AR to EN (hamedo)</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- الشريط العلوي -->
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="AR to EN (hamedo)" class="brand-icon" />
+        <div class="brand-text">
+          <h1 class="brand-title">AR to EN <span class="brand-tag">(hamedo)</span></h1>
+          <p class="brand-subtitle" id="statusText">الإضافة مفعّلة وجاهزة</p>
+        </div>
+      </div>
+
+      <label class="toggle" title="تفعيل أو تعطيل الإضافة">
+        <input type="checkbox" id="enableToggle" checked />
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </label>
+    </header>
+
+    <!-- شريط اختيار اتجاه التحويل -->
+    <section class="mode-bar" aria-label="وضع التحويل">
+      <button type="button" class="mode-btn active" data-mode="auto">تلقائي</button>
+      <button type="button" class="mode-btn" data-mode="en-to-ar">EN → AR</button>
+      <button type="button" class="mode-btn" data-mode="ar-to-en">AR → EN</button>
+    </section>
+
+    <!-- خيار التصحيح التلقائي أثناء الكتابة والبحث -->
+    <label class="auto-fix-row" for="autoTypeToggle">
+      <div class="auto-fix-info">
+        <span class="auto-fix-title">التصحيح التلقائي أثناء الكتابة والبحث</span>
+        <span class="auto-fix-desc">يعدّل النص تلقائياً عند الكتابة بلغة خاطئة</span>
+      </div>
+      <span class="toggle toggle-sm">
+        <input type="checkbox" id="autoTypeToggle" checked />
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </span>
+    </label>
+
+    <!-- منطقة النص الأصلي -->
+    <section class="card">
+      <div class="card-header">
+        <label for="inputText" class="card-label">النص الأصلي</label>
+        <div class="card-actions">
+          <span class="char-count" id="charCount">0 حرف</span>
+          <button type="button" class="mini-btn" id="pasteBtn" title="لصق من الحافظة">لصق</button>
+          <button type="button" class="mini-btn danger" id="clearBtn" title="مسح النص">مسح</button>
+        </div>
+      </div>
+      <textarea
+        id="inputText"
+        class="text-area"
+        dir="auto"
+        rows="4"
+        placeholder="اكتب أو الصق النص هنا ليتم تصحيحه فوراً..."
+        spellcheck="false"
+      ></textarea>
+    </section>
+
+    <!-- مؤشر الاتجاه وزر التبديل -->
+    <div class="divider-row">
+      <div class="direction-pill" id="directionBadge">
+        <span class="pill-dot"></span>
+        <span id="directionLabel">في انتظار إدخال نص...</span>
+      </div>
+      <button type="button" class="swap-btn" id="swapBtn" title="نقل الناتج إلى خانة الإدخال" aria-label="تبديل">
+        ⇅
+      </button>
+    </div>
+
+    <!-- منطقة النتيجة -->
+    <section class="card output-card">
+      <div class="card-header">
+        <label for="outputText" class="card-label">النص المصحح</label>
+        <button type="button" class="copy-btn" id="copyBtn" disabled>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+          <span id="copyBtnText">نسخ النتيجة</span>
+        </button>
+      </div>
+      <textarea
+        id="outputText"
+        class="text-area output"
+        dir="auto"
+        rows="4"
+        readonly
+        placeholder="ستظهر النتيجة هنا تلقائياً..."
+        spellcheck="false"
+      ></textarea>
+    </section>
+
+    <!-- التذييل ومعلومات الاختصار والخصوصية -->
+    <footer class="footer">
+      <button type="button" class="shortcut-chip" id="shortcutBtn" title="اضغط لفتح صفحة تعديل الاختصارات">
+        <span>الاختصار:</span>
+        <kbd id="shortcutKey">Alt+Q</kbd>
+      </button>
+      <span class="shortcut-chip omnibox-hint" title="في شريط العناوين اكتب ar ثم مسافة">
+        <span>شريط العناوين:</span>
+        <kbd>ar</kbd>
+      </span>
+      <span class="privacy-badge" title="لا يتم إرسال أي بيانات خارج جهازك">
+        <span class="privacy-dot"></span>
+        محلي 100%
+      </span>
+    </footer>
+  </div>
+
+  <!-- استخدام نفس وحدة التحويل المستقلة -->
+  <script src="converter.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
+
+/**
+ * background.js
+ * Service Worker لإضافة "AR to EN (hamedo)" (Manifest V3)
+ *
+ * المسؤوليات:
+ * 1. إنشاء وإدارة خيار قائمة الزر الأيمن "شقلب النص المحدد".
+ * 2. الاستماع لاختصار لوحة المفاتيح (Alt+Q افتراضياً).
+ * 3. إدارة حالة تفعيل/تعطيل الإضافة وتحديث شارة الأيقونة (Badge).
+ * 4. حقن converter.js و content.js عند الطلب فقط (أقل صلاحيات وأقصى سرعة).
+ */
+
+'use strict';
+
+importScripts('converter.js');
+
+const MENU_ID = 'ar-to-en-hamedo-flip';
+const COMMAND_ID = 'flip-text';
+const STORAGE_KEY_ENABLED = 'enabled';
+const STORAGE_KEY_AUTO_TYPE = 'autoTypeEnabled';
+
+/**
+ * قراءة حالة تفعيل الإضافة من التخزين المحلي.
+ * القيمة الافتراضية: مفعّلة (true).
+ */
+async function isExtensionEnabled() {
+  const data = await chrome.storage.local.get({ [STORAGE_KEY_ENABLED]: true });
+  return Boolean(data[STORAGE_KEY_ENABLED]);
+}
+
+/**
+ * تحديث مظهر شارة الأيقونة وحالة قائمة الزر الأيمن بناءً على التفعيل.
+ * @param {boolean} enabled
+ */
+async function updateUIState(enabled) {
+  try {
+    if (enabled) {
+      await chrome.action.setBadgeText({ text: '' });
+    } else {
+      await chrome.action.setBadgeText({ text: 'OFF' });
+      await chrome.action.setBadgeBackgroundColor({ color: '#64748b' });
+      if (typeof chrome.action.setBadgeTextColor === 'function') {
+        await chrome.action.setBadgeTextColor({ color: '#ffffff' });
+      }
+    }
+  } catch (err) {
+    // تجاهل أي خطأ بسيط في تحديث الشارة بإصدارات أقدم
+  }
+
+  try {
+    await chrome.contextMenus.update(MENU_ID, { enabled });
+  } catch (err) {
+    // قد لا تكون القائمة أُنشئت بعد
+  }
+}
+
+/**
+ * إنشاء/إعادة إنشاء عنصر قائمة الزر الأيمن.
+ */
+async function createContextMenu() {
+  const enabled = await isExtensionEnabled();
+
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create(
+      {
+        id: MENU_ID,
+        title: 'شقلب النص المحدد',
+        contexts: ['selection'],
+        enabled
+      },
+      () => {
+        // تجاهل خطأ التكرار إن وجد
+        void chrome.runtime.lastError;
+      }
+    );
+  });
+
+  await updateUIState(enabled);
+}
+
+/**
+ * التحقق مما إذا كان مسموحاً للمتصفح بحقن سكربت داخل هذا الرابط.
+ * @param {string | undefined} url
+ */
+function canInjectUrl(url) {
+  if (!url) return false;
+  const restrictedPrefixes = [
+    'chrome://',
+    'edge://',
+    'about:',
+    'view-source:',
+    'chrome-extension://',
+    'extension://',
+    'devtools://',
+    'https://chrome.google.com/webstore',
+    'https://chromewebstore.google.com',
+    'https://microsoftedge.microsoft.com/addons'
+  ];
+  return !restrictedPrefixes.some((prefix) => url.startsWith(prefix));
+}
+
+/**
+ * إظهار تنبيه مؤقت على شارة الأيقونة عند التعطيل أو عدم دعم الصفحة.
+ * @param {string} text
+ * @param {string} color
+ * @param {boolean} restoreEnabledState
+ */
+async function flashBadge(text, color, restoreEnabledState = true) {
+  try {
+    await chrome.action.setBadgeText({ text });
+    await chrome.action.setBadgeBackgroundColor({ color });
+    if (typeof chrome.action.setBadgeTextColor === 'function') {
+      await chrome.action.setBadgeTextColor({ color: '#ffffff' });
+    }
+    setTimeout(async () => {
+      if (restoreEnabledState) {
+        await updateUIState(await isExtensionEnabled());
+      }
+    }, 1200);
+  } catch (err) {
+    // تجاهل
+  }
+}
+
+/**
+ * حقن الملفات وتنفيذ عملية التحويل داخل التبويب المحدد.
+ * @param {chrome.tabs.Tab} tab
+ * @param {{ trigger: 'contextMenu' | 'shortcut', frameId?: number, selectionText?: string }} options
+ */
+async function runFlipInTab(tab, options) {
+  const enabled = await isExtensionEnabled();
+  if (!enabled) {
+    await flashBadge('OFF', '#64748b', true);
+    return;
+  }
+
+  if (!tab || typeof tab.id !== 'number' || !canInjectUrl(tab.url)) {
+    await flashBadge('!', '#d97706', true);
+    return;
+  }
+
+  const target =
+    typeof options.frameId === 'number'
+      ? { tabId: tab.id, frameIds: [options.frameId] }
+      : { tabId: tab.id, allFrames: true };
+
+  try {
+    // حقن وحدة التحويل ثم سكربت الصفحة (كلاهما محمي ضد إعادة التهيئة)
+    await chrome.scripting.executeScript({
+      target,
+      files: ['converter.js', 'content.js']
+    });
+
+    // استدعاء المعالج مباشرة لتجنب أي تأخير أو تضارب في الرسائل
+    if (options.trigger === 'contextMenu') {
+      await chrome.scripting.executeScript({
+        target,
+        func: (fallbackSelection) => {
+          if (window.__arToEnHamedo) {
+            window.__arToEnHamedo.handleContextMenu(fallbackSelection);
+          }
+        },
+        args: [options.selectionText || '']
+      });
+    } else {
+      await chrome.scripting.executeScript({
+        target,
+        func: () => {
+          if (window.__arToEnHamedo) {
+            window.__arToEnHamedo.handleShortcut();
+          }
+        }
+      });
+    }
+  } catch (err) {
+    console.warn('[AR to EN (hamedo)] تعذر تنفيذ التحويل في هذه الصفحة:', err);
+    await flashBadge('!', '#ef4444', true);
+  }
+}
+
+// التهيئة عند التثبيت أو التحديث
+chrome.runtime.onInstalled.addListener(async () => {
+  const current = await chrome.storage.local.get([
+    STORAGE_KEY_ENABLED,
+    STORAGE_KEY_AUTO_TYPE
+  ]);
+  const defaults = {};
+  if (typeof current[STORAGE_KEY_ENABLED] !== 'boolean') {
+    defaults[STORAGE_KEY_ENABLED] = true;
+  }
+  if (typeof current[STORAGE_KEY_AUTO_TYPE] !== 'boolean') {
+    defaults[STORAGE_KEY_AUTO_TYPE] = true;
+  }
+  if (Object.keys(defaults).length > 0) {
+    await chrome.storage.local.set(defaults);
+  }
+  await createContextMenu();
+});
+
+// مزامنة الحالة عند تشغيل المتصفح
+chrome.runtime.onStartup.addListener(async () => {
+  await updateUIState(await isExtensionEnabled());
+});
+
+// مراقبة تغيّر حالة التفعيل من الواجهة المنبثقة (Popup)
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === 'local' && changes[STORAGE_KEY_ENABLED]) {
+    updateUIState(Boolean(changes[STORAGE_KEY_ENABLED].newValue));
+  }
+});
+
+// الضغط على عنصر قائمة الزر الأيمن
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId !== MENU_ID || !tab) return;
+  runFlipInTab(tab, {
+    trigger: 'contextMenu',
+    frameId: info.frameId,
+    selectionText: info.selectionText || ''
+  });
+});
+
+// الضغط على اختصار لوحة المفاتيح
+chrome.commands.onCommand.addListener(async (command) => {
+  if (command !== COMMAND_ID) return;
+
+  const [activeTab] = await chrome.tabs.query({
+    active: true,
+    currentWindow: true
+  });
+
+  if (activeTab) {
+    await runFlipInTab(activeTab, { trigger: 'shortcut' });
+  }
+});
+
+/**
+ * تهريب المحارف الخاصة في وصف اقتراحات شريط العناوين (Omnibox XML).
+ * @param {string} str
+ */
+function escapeOmniboxXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// دعم شريط العناوين (Omnibox): اكتب "ar" ثم مسافة أو Tab
+if (chrome.omnibox) {
+  let lastOmniboxRaw = '';
+  let lastOmniboxConverted = '';
+
+  chrome.omnibox.setDefaultSuggestion({
+    description: 'شقلب النص وابحث في جوجل: <match>%s</match>'
+  });
+
+  chrome.omnibox.onInputChanged.addListener((text, suggest) => {
+    const trimmed = text.trim();
+    if (!trimmed || !self.ArToEnConverter) {
+      lastOmniboxRaw = '';
+      lastOmniboxConverted = '';
+      suggest([]);
+      return;
+    }
+
+    const res = self.ArToEnConverter.convert(trimmed, 'auto');
+    lastOmniboxRaw = trimmed;
+    lastOmniboxConverted = res.text;
+
+    const dirLabel = res.direction === 'en-to-ar' ? 'EN → AR' : 'AR → EN';
+    const safeConverted = escapeOmniboxXml(res.text);
+
+    chrome.omnibox.setDefaultSuggestion({
+      description: `بحث جوجل عن: <match>${safeConverted}</match> <dim>(${dirLabel})</dim>`
+    });
+
+    suggest([
+      {
+        content: res.text,
+        description: `النص المصحح: <match>${safeConverted}</match> <dim>(${dirLabel})</dim>`
+      }
+    ]);
+  });
+
+  chrome.omnibox.onInputEntered.addListener(async (text, disposition) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+
+    let finalQuery = trimmed;
+    if (trimmed === lastOmniboxRaw && lastOmniboxConverted) {
+      finalQuery = lastOmniboxConverted;
+    } else if (trimmed !== lastOmniboxConverted && self.ArToEnConverter) {
+      finalQuery = self.ArToEnConverter.convert(trimmed, 'auto').text;
+    }
+
+    const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(finalQuery)}`;
+
+    if (disposition === 'newForegroundTab') {
+      await chrome.tabs.create({ url: searchUrl });
+    } else if (disposition === 'newBackgroundTab') {
+      await chrome.tabs.create({ url: searchUrl, active: false });
+    } else {
+      const [activeTab] = await chrome.tabs.query({
+        active: true,
+        currentWindow: true
+      });
+      if (activeTab && typeof activeTab.id === 'number') {
+        await chrome.tabs.update(activeTab.id, { url: searchUrl });
+      } else {
+        await chrome.tabs.create({ url: searchUrl });
+      }
+    }
+  });
+}
+
+{
+  "manifest_version": 3,
+  "name": "AR to EN (hamedo)",
+  "version": "1.2.0",
+  "description": "أداة خفيفة وسريعة لتصحيح النصوص المكتوبة بلغة لوحة مفاتيح خاطئة (QWERTY ↔ Arabic 101) محلياً بالكامل بدون إنترنت.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AR to EN (hamedo)",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "omnibox": {
+    "keyword": "ar"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["converter.js", "content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "storage"
+  ],
+  "commands": {
+    "flip-text": {
+      "suggested_key": {
+        "default": "Alt+Q",
+        "mac": "Alt+Q"
+      },
+      "description": "شقلب النص المحدد (AR ↔ EN)"
+    }
+  }
+}
+
+/**
+ * popup.js
+ * منطق الواجهة المنبثقة (Popup UI) لإضافة "AR to EN (hamedo)".
+ */
+
+(function () {
+  'use strict';
+
+  const STORAGE_KEY_ENABLED = 'enabled';
+  const STORAGE_KEY_AUTO_TYPE = 'autoTypeEnabled';
+  const COMMAND_ID = 'flip-text';
+
+  const appEl = document.getElementById('app');
+  const enableToggle = document.getElementById('enableToggle');
+  const autoTypeToggle = document.getElementById('autoTypeToggle');
+  const statusText = document.getElementById('statusText');
+  const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+  const inputText = document.getElementById('inputText');
+  const outputText = document.getElementById('outputText');
+  const charCount = document.getElementById('charCount');
+  const directionBadge = document.getElementById('directionBadge');
+  const directionLabel = document.getElementById('directionLabel');
+  const pasteBtn = document.getElementById('pasteBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const swapBtn = document.getElementById('swapBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const copyBtnText = document.getElementById('copyBtnText');
+  const shortcutBtn = document.getElementById('shortcutBtn');
+  const shortcutKey = document.getElementById('shortcutKey');
+
+  let currentMode = 'auto';
+  let copyResetTimer = null;
+
+  /**
+   * تحديث مظهر حالة التفعيل / التعطيل داخل الواجهة.
+   * @param {boolean} enabled
+   */
+  function renderEnabledState(enabled) {
+    enableToggle.checked = enabled;
+    appEl.classList.toggle('is-disabled', !enabled);
+    statusText.textContent = enabled
+      ? 'الإضافة مفعّلة وجاهزة'
+      : 'الإضافة معطّلة مؤقتاً';
+  }
+
+  /**
+   * تنفيذ التحويل الفوري وتحديث الناتج وشارة الاتجاه.
+   */
+  function updateConversion() {
+    const raw = inputText.value;
+    charCount.textContent = `${raw.length} حرف`;
+
+    if (!raw) {
+      outputText.value = '';
+      copyBtn.disabled = true;
+      directionBadge.classList.remove('active');
+      directionLabel.textContent = 'في انتظار إدخال نص...';
+      return;
+    }
+
+    const result = window.ArToEnConverter.convert(raw, currentMode);
+    outputText.value = result.text;
+    copyBtn.disabled = result.text.length === 0;
+
+    directionBadge.classList.add('active');
+    const dirText =
+      result.direction === 'en-to-ar'
+        ? 'إنجليزي ← عربي (EN → AR)'
+        : 'عربي ← إنجليزي (AR → EN)';
+    directionLabel.textContent =
+      currentMode === 'auto' ? `كشف تلقائي: ${dirText}` : `تحويل يدوي: ${dirText}`;
+  }
+
+  /**
+   * نسخ النتيجة إلى الحافظة مع إشعار بصري على الزر.
+   */
+  async function copyOutput() {
+    const text = outputText.value;
+    if (!text) return;
+
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (err) {
+      try {
+        outputText.select();
+        ok = document.execCommand('copy');
+      } catch (fallbackErr) {
+        ok = false;
+      }
+    }
+
+    if (ok) {
+      copyBtn.classList.add('copied');
+      copyBtnText.textContent = 'تم النسخ ✓';
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        copyBtn.classList.remove('copied');
+        copyBtnText.textContent = 'نسخ النتيجة';
+      }, 1500);
+    }
+  }
+
+  /**
+   * لصق النص من الحافظة داخل مربع الإدخال.
+   */
+  async function pasteFromClipboard() {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        inputText.value = text;
+        updateConversion();
+        inputText.focus();
+      }
+    } catch (err) {
+      // في حال رفض المتصفح إذن القراءة المباشرة نركّز على الحقل للصق اليدوي
+      inputText.focus();
+    }
+  }
+
+  /**
+   * جلب اختصار لوحة المفاتيح الفعلي المسجل في المتصفح وعرضه.
+   */
+  function loadShortcutLabel() {
+    if (!chrome.commands || typeof chrome.commands.getAll !== 'function') {
+      return;
+    }
+    chrome.commands.getAll((commands) => {
+      const cmd = commands.find((c) => c.name === COMMAND_ID);
+      if (cmd && cmd.shortcut) {
+        shortcutKey.textContent = cmd.shortcut;
+      } else {
+        shortcutKey.textContent = 'غير معيّن';
+      }
+    });
+  }
+
+  /**
+   * فتح صفحة إدارة اختصارات الإضافات في Chrome أو Edge.
+   */
+  function openShortcutsPage() {
+    const isEdge = /Edg\//.test(navigator.userAgent);
+    const url = isEdge
+      ? 'edge://extensions/shortcuts'
+      : 'chrome://extensions/shortcuts';
+    chrome.tabs.create({ url });
+  }
+
+  // تحميل حالة التفعيل المحفوظة
+  chrome.storage.local.get(
+    { [STORAGE_KEY_ENABLED]: true, [STORAGE_KEY_AUTO_TYPE]: true },
+    (data) => {
+      renderEnabledState(Boolean(data[STORAGE_KEY_ENABLED]));
+      if (autoTypeToggle) {
+        autoTypeToggle.checked = Boolean(data[STORAGE_KEY_AUTO_TYPE]);
+      }
+    }
+  );
+
+  // حفظ حالة التفعيل فور تغييرها
+  enableToggle.addEventListener('change', () => {
+    const nextEnabled = enableToggle.checked;
+    chrome.storage.local.set({ [STORAGE_KEY_ENABLED]: nextEnabled });
+    renderEnabledState(nextEnabled);
+  });
+
+  // حفظ حالة التصحيح التلقائي أثناء الكتابة
+  if (autoTypeToggle) {
+    autoTypeToggle.addEventListener('change', () => {
+      chrome.storage.local.set({
+        [STORAGE_KEY_AUTO_TYPE]: autoTypeToggle.checked
+      });
+    });
+  }
+
+  // تبديل وضع التحويل (تلقائي / EN→AR / AR→EN)
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentMode = btn.dataset.mode || 'auto';
+      modeButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      updateConversion();
+      inputText.focus();
+    });
+  });
+
+  // التحويل المباشر أثناء الكتابة أو اللصق
+  inputText.addEventListener('input', updateConversion);
+
+  // الأزرار المساعدة
+  pasteBtn.addEventListener('click', pasteFromClipboard);
+  clearBtn.addEventListener('click', () => {
+    inputText.value = '';
+    updateConversion();
+    inputText.focus();
+  });
+
+  swapBtn.addEventListener('click', () => {
+    if (!outputText.value) return;
+    inputText.value = outputText.value;
+    updateConversion();
+    inputText.focus();
+  });
+
+  copyBtn.addEventListener('click', copyOutput);
+  shortcutBtn.addEventListener('click', openShortcutsPage);
+
+  // اختصار سريع داخل الواجهة: Ctrl/Cmd + Enter لنسخ النتيجة
+  inputText.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && outputText.value) {
+      e.preventDefault();
+      copyOutput();
+    }
+  });
+
+  loadShortcutLabel();
+  inputText.focus();
+})();
+
+/**
+ * converter.js
+ * وحدة مستقلة (Standalone Module) لتحويل النصوص بين تخطيطي لوحة المفاتيح:
+ *   US QWERTY  <--->  Windows Arabic (101)
+ *
+ * تعمل في المتصفح (Popup / Content Script / Service Worker)
+ * وكذلك في Node.js لتسهيل الاختبارات المحلية.
+ */
+
+(function (root) {
+  'use strict';
+
+  // منع إعادة التعريف عند الحقن المتكرر في نفس الصفحة
+  if (root.ArToEnConverter) {
+    return;
+  }
+
+  /**
+   * خريطة التحويل من الإنجليزية (QWERTY) إلى العربية (Arabic 101)
+   * تشمل الحروف الصغيرة والكبيرة (مع Shift)، الحروف المزدوجة (لا، لأ، لإ، لآ)،
+   * التشكيل، وعلامات الترقيم.
+   */
+  const EN_TO_AR = Object.freeze({
+    // صف الأرقام والرموز العلوي (مفتاح الذال)
+    '`': 'ذ',
+    '~': '\u0651', // شدة (ّ)
+
+    // الصف الأول (الحروف العلوية - بدون Shift)
+    'q': 'ض',
+    'w': 'ص',
+    'e': 'ث',
+    'r': 'ق',
+    't': 'ف',
+    'y': 'غ',
+    'u': 'ع',
+    'i': 'ه',
+    'o': 'خ',
+    'p': 'ح',
+    '[': 'ج',
+    ']': 'د',
+
+    // الصف الأول (مع Shift)
+    'Q': '\u064E', // فتحة (َ)
+    'W': '\u064B', // تنوين فتح (ً)
+    'E': '\u064F', // ضمة (ُ)
+    'R': '\u064C', // تنوين ضم (ٌ)
+    'T': 'لإ',     // لام ألف همزة أسفل
+    'Y': 'إ',      // ألف همزة أسفل
+    'U': '\u2018', // علامة تنصيص مفردة مفتوحة (‘)
+    'I': '÷',
+    'O': '×',
+    'P': '؛',      // فاصلة منقوطة عربية
+    '{': '<',
+    '}': '>',
+
+    // الصف الأوسط (بدون Shift)
+    'a': 'ش',
+    's': 'س',
+    'd': 'ي',
+    'f': 'ب',
+    'g': 'ل',
+    'h': 'ا',
+    'j': 'ت',
+    'k': 'ن',
+    'l': 'م',
+    ';': 'ك',
+    "'": 'ط',
+
+    // الصف الأوسط (مع Shift)
+    'A': '\u0650', // كسرة (ِ)
+    'S': '\u064D', // تنوين كسر (ٍ)
+    'D': ']',
+    'F': '[',
+    'G': 'لأ',     // لام ألف همزة أعلى
+    'H': 'أ',      // ألف همزة أعلى
+    'J': 'ـ',      // تطويل / كشيدة
+    'K': '،',      // فاصلة عربية
+    'L': '/',
+
+    // الصف السفلي (بدون Shift)
+    'z': 'ئ',
+    'x': 'ء',
+    'c': 'ؤ',
+    'v': 'ر',
+    'b': 'لا',     // لام ألف
+    'n': 'ى',      // ألف مقصورة
+    'm': 'ة',      // تاء مربوطة
+    ',': 'و',
+    '.': 'ز',
+    '/': 'ظ',
+
+    // الصف السفلي (مع Shift)
+    'Z': '~',
+    'X': '\u0652', // سكون (ْ)
+    'C': '}',
+    'V': '{',
+    'B': 'لآ',     // لام ألف مد
+    'N': 'آ',      // ألف مد
+    'M': '\u2019', // علامة تنصيص مفردة مغلقة (’)
+    '<': ',',
+    '>': '.',
+    '?': '؟'       // علامة استفهام عربية
+  });
+
+  /**
+   * الحروف المزدوجة (Ligatures) في الاتجاه العكسي (العربية -> الإنجليزية).
+   * يجب فحصها قبل الحروف المفردة حتى لا تتحول "لا" إلى "gh" بدلاً من "b".
+   */
+  const AR_LIGATURES_TO_EN = Object.freeze([
+    ['لآ', 'B'],
+    ['لأ', 'G'],
+    ['لإ', 'T'],
+    ['لا', 'b']
+  ]);
+
+  /**
+   * خريطة التحويل من العربية (Arabic 101) إلى الإنجليزية (QWERTY)
+   * معرفة بشكل مستقل لتجنب التعارضات في الرموز المشتركة مثل (~ ، / ، [ ، ] ، , ، .).
+   */
+  const AR_TO_EN = Object.freeze({
+    // مفتاح الذال والشدة
+    'ذ': '`',
+    '\u0651': '~', // شدة
+
+    // الصف الأول (بدون Shift)
+    'ض': 'q',
+    'ص': 'w',
+    'ث': 'e',
+    'ق': 'r',
+    'ف': 't',
+    'غ': 'y',
+    'ع': 'u',
+    'ه': 'i',
+    'خ': 'o',
+    'ح': 'p',
+    'ج': '[',
+    'د': ']',
+
+    // الصف الأول (مع Shift)
+    '\u064E': 'Q', // فتحة
+    '\u064B': 'W', // تنوين فتح
+    '\u064F': 'E', // ضمة
+    '\u064C': 'R', // تنوين ضم
+    'إ': 'Y',
+    '\u2018': 'U', // ‘
+    '÷': 'I',
+    '×': 'O',
+    '؛': 'P',
+    '<': '{',
+    '>': '}',
+
+    // الصف الأوسط (بدون Shift)
+    'ش': 'a',
+    'س': 's',
+    'ي': 'd',
+    'ب': 'f',
+    'ل': 'g',
+    'ا': 'h',
+    'ت': 'j',
+    'ن': 'k',
+    'م': 'l',
+    'ك': ';',
+    'ط': "'",
+
+    // الصف الأوسط (مع Shift)
+    '\u0650': 'A', // كسرة
+    '\u064D': 'S', // تنوين كسر
+    ']': 'D',
+    '[': 'F',
+    'أ': 'H',
+    'ـ': 'J',
+    '،': 'K',
+    '/': 'L',
+
+    // الصف السفلي (بدون Shift)
+    'ئ': 'z',
+    'ء': 'x',
+    'ؤ': 'c',
+    'ر': 'v',
+    'ى': 'n',
+    'ة': 'm',
+    'و': ',',
+    'ز': '.',
+    'ظ': '/',
+
+    // الصف السفلي (مع Shift)
+    '~': 'Z',
+    '\u0652': 'X', // سكون
+    '}': 'C',
+    '{': 'V',
+    'آ': 'N',
+    '\u2019': 'M', // ’
+    ',': '<',
+    '.': '>',
+    '؟': '?'
+  });
+
+  // تعبيرات نمطية للكشف التلقائي عن لغة النص
+  const RE_EN_LETTER = /[A-Za-z]/;
+  const RE_AR_LETTER = /[\u0621-\u064A\u064B-\u0652]/;
+  const RE_AR_PUNCT = /[\u060C\u061B\u061F\u0640÷×‘’]/;
+
+  // كلمات إنجليزية قصيرة أو اختصارات شائعة بدون حروف علة لا يجب تحويلها تلقائياً
+  const EN_SAFE_WORDS = new Set([
+    'css', 'html', 'xml', 'json', 'sql', 'php', 'npm', 'npx', 'cmd', 'cli',
+    'api', 'sdk', 'url', 'uri', 'pdf', 'png', 'jpg', 'svg', 'gif', 'mp3',
+    'mp4', 'zip', 'rar', 'exe', 'dll', 'usb', 'cpu', 'gpu', 'ram', 'ssd',
+    'hdd', 'rgb', 'hex', 'sms', 'otp', 'vpn', 'dns', 'http', 'https', 'www',
+    'ftp', 'ssh', 'tls', 'ssl', 'gym', 'sky', 'fly', 'try', 'cry', 'dry',
+    'fry', 'shy', 'why', 'spy', 'ply', 'sly', 'wry', 'nth', 'mrs', 'mr',
+    'ms', 'dr', 'st', 'vs', 'etc', 'ctrl', 'alt', 'shift', 'tab', 'esc',
+    'sync', 'myth', 'rhythm', 'crypt', 'lymph', 'glyph', 'hymn', 'lynx'
+  ]);
+
+  // مجموعات حروف غير مألوفة في الإنجليزية وتظهر كثيراً عند كتابة العربية بلوحة إنجليزية
+  const RE_EN_IMPOSSIBLE_CLUSTERS = /(?:^hg|[;,\[\]\/].*[a-zA-Z]|[a-zA-Z].*[;,\[\]\/]|pfh|lvh|vpf|ghl|phg|fpe|godv|lk\[|]km|ugds|fv,|dt\b|wfbp)/;
+
+  // علامات مؤكدة في النص العربي تدل على كتابة إنجليزية بالخطأ:
+  // - ة في بداية أو وسط الكلمة متبوعة بحرف عربي
+  // - ى في بداية الكلمة أو متبوعة بحرف عربي
+  // - ؤ في بداية الكلمة أو متبوعة بحرف عربي في مواضع غير عربية
+  // - تشكيل أو علامات Shift عربية (× ÷ ‘ ’) ملتصقة بحروف
+  const RE_AR_IMPOSSIBLE = /(?:ة[\u0621-\u064A]|^ى[\u0621-\u064A]|ى[\u0621-\u064A]|^ؤ[\u0621-\u064A]|[\u064B-\u0652]{2,}|[×÷‘’؛،][\u0621-\u064A]|[\u0621-\u064A][×÷‘’])/;
+
+  // ثنائيات حروف إنجليزية شائعة للتحقق من معقولية الكلمة المحوّلة من العربية
+  const RE_EN_COMMON_BIGRAMS = /(?:th|he|in|er|an|re|on|at|en|nd|ti|es|or|te|of|ed|is|it|al|ar|st|to|nt|ng|se|ha|as|ou|io|le|ve|co|me|de|hi|ri|ro|ic|ne|ea|ra|ce|li|ch|ll|be|ma|si|om|ur|el|lo|oo|ee|yo|ou|go|wo|wa|wi|wh|pl|pr|tr|gr|br|fr|sh|ph|wh|qu|ck|ng)/;
+
+  /**
+   * فحص ذكي لكلمة واحدة لتحديد ما إذا كانت مكتوبة بلغة لوحة مفاتيح خاطئة
+   * (يُستخدم للتصحيح التلقائي أثناء الكتابة والبحث دون إفساد الكلمات الصحيحة).
+   * @param {string} word
+   * @returns {'en-to-ar' | 'ar-to-en' | null}
+   */
+  function detectWrongLayoutWord(word) {
+    if (!word || word.length < 3) return null;
+
+    // تجاهل الروابط والبريد الإلكتروني والأرقام
+    if (/^(?:https?:\/\/|www\.|localhost)/i.test(word) || /[@]/.test(word) || /^\d+$/.test(word)) {
+      return null;
+    }
+
+    const hasEn = RE_EN_LETTER.test(word);
+    const hasAr = RE_AR_LETTER.test(word) || RE_AR_PUNCT.test(word);
+
+    // لا نحول الكلمات المختلطة عشوائياً إلا إذا كانت علامات ترقيم لوحة المفاتيح
+    if (hasEn && !hasAr) {
+      const lower = word.toLowerCase();
+      if (EN_SAFE_WORDS.has(lower)) return null;
+
+      // لا نحوّل كلمة إنجليزية عادية لمجرد أن بعدها علامة ترقيم (مثل Hello, أو test;)
+      if (/^[a-z]+[,;.!?:]$/i.test(word)) return null;
+
+      // تجاهل صيغ الاختصار الإنجليزية الصحيحة مثل don't, it's, I'm
+      if (/^[a-z]+'(?:s|t|re|ve|ll|d|m)$/i.test(word)) return null;
+      // تجاهل الامتدادات مثل file.txt أو gmail.com
+      if (/^[a-z0-9-]+\.[a-z]{2,5}$/i.test(word)) return null;
+
+      // 1. وجود رموز لوحة المفاتيح العربية وسط/جانب الحروف الإنجليزية (مثل ;dt أو lfv,; أو hglk[h)
+      if (/[;,\[\]\/`]/.test(word) && /[a-zA-Z]{2,}/.test(word)) {
+        return 'en-to-ar';
+      }
+
+      // 2. كلمة من حروف إنجليزية بدون أي حرف علة (a, e, i, o, u, y) بطول 3+
+      if (/^[a-zA-Z]{3,}$/.test(word) && !/[aeiouy]/i.test(word)) {
+        return 'en-to-ar';
+      }
+
+      // 3. أنماط عربية معروفة مكتوبة بالإنجليزية (مثل hg... أو lvpfh أو fpe أو hgodv)
+      if (RE_EN_IMPOSSIBLE_CLUSTERS.test(lower)) {
+        return 'en-to-ar';
+      }
+
+      return null;
+    }
+
+    if (hasAr && !hasEn) {
+      // 1. أنماط مستحيلة في اللغة العربية وتنتج فقط عند كتابة الإنجليزية بالعربي
+      if (RE_AR_IMPOSSIBLE.test(word)) {
+        const candidateEn = arToEn(word);
+        if (/[aeiouy]/i.test(candidateEn)) {
+          return 'ar-to-en';
+        }
+      }
+
+      // 2. فحص ما إذا كان التحويل للإنجليزية يعطي كلمة إنجليزية طبيعية جداً
+      //    بينما الكلمة العربية تحتوي على حروف نادرة التتابع (مثل اثممخ -> hello، صخقمي -> world)
+      if (word.length >= 4) {
+        const candidateEn = arToEn(word);
+        if (/^[a-zA-Z]{4,}$/.test(candidateEn)) {
+          const enVowels = (candidateEn.match(/[aeiouy]/gi) || []).length;
+          const vowelRatio = enVowels / candidateEn.length;
+          // كلمات عربية عشوائية غالباً لا تحتوي حروف علة إنجليزية متوازنة وثنائيات إنجليزية شائعة
+          if (
+            vowelRatio >= 0.25 &&
+            vowelRatio <= 0.65 &&
+            RE_EN_COMMON_BIGRAMS.test(candidateEn.toLowerCase()) &&
+            /[ثخضصغقفحجش]/.test(word)
+          ) {
+            // نتأكد أنها ليست كلمة عربية شائعة تبدأ بـ "ال" أو تحتوي حروفاً طبيعية واضحة
+            if (!/^ال/.test(word) && !/(?:ية|ون|ين|ات)$/.test(word)) {
+              return 'ar-to-en';
+            }
+          }
+        }
+      }
+    }
+
+    return null;
+  }
+
+  /**
+   * اكتشاف اتجاه التحويل الأنسب بناءً على غالبية الحروف في النص.
+   * @param {string} text النص المراد فحصه
+   * @returns {'en-to-ar' | 'ar-to-en'}
+   */
+  function detectDirection(text) {
+    if (!text) return 'en-to-ar';
+
+    let enCount = 0;
+    let arCount = 0;
+    let arPunctCount = 0;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (RE_EN_LETTER.test(ch)) {
+        enCount++;
+      } else if (RE_AR_LETTER.test(ch)) {
+        arCount++;
+      } else if (RE_AR_PUNCT.test(ch)) {
+        arPunctCount++;
+      }
+    }
+
+    // إذا وُجدت حروف عربية أو إنجليزية نقارن عددها مباشرة
+    if (arCount > enCount) return 'ar-to-en';
+    if (enCount > arCount) return 'en-to-ar';
+
+    // في حال تساوي الحروف أو اقتصار النص على رموز وعلامات ترقيم
+    if (arPunctCount > 0 && enCount === 0) return 'ar-to-en';
+
+    return 'en-to-ar';
+  }
+
+  /**
+   * تحويل نص من الإنجليزية (QWERTY) إلى العربية (Arabic 101).
+   * @param {string} text
+   * @returns {string}
+   */
+  function enToAr(text) {
+    let result = '';
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      result += Object.prototype.hasOwnProperty.call(EN_TO_AR, ch)
+        ? EN_TO_AR[ch]
+        : ch;
+    }
+    return result;
+  }
+
+  /**
+   * تحويل نص من العربية (Arabic 101) إلى الإنجليزية (QWERTY).
+   * يدعم الحروف المزدوجة (لا، لأ، لإ، لآ) عبر المطابقة الأطول أولاً.
+   * @param {string} text
+   * @returns {string}
+   */
+  function arToEn(text) {
+    let result = '';
+    const len = text.length;
+
+    for (let i = 0; i < len; i++) {
+      // فحص الحروف المزدوجة أولاً (طول حرفين)
+      if (i + 1 < len) {
+        const pair = text[i] + text[i + 1];
+        let matched = false;
+        for (let j = 0; j < AR_LIGATURES_TO_EN.length; j++) {
+          if (pair === AR_LIGATURES_TO_EN[j][0]) {
+            result += AR_LIGATURES_TO_EN[j][1];
+            i++; // تخطي الحرف الثاني من الزوج
+            matched = true;
+            break;
+          }
+        }
+        if (matched) continue;
+      }
+
+      const ch = text[i];
+      result += Object.prototype.hasOwnProperty.call(AR_TO_EN, ch)
+        ? AR_TO_EN[ch]
+        : ch;
+    }
+
+    return result;
+  }
+
+  /**
+   * الدالة الرئيسية لتحويل النص مع دعم الكشف التلقائي أو تحديد الاتجاه يدوياً.
+   * @param {string} text النص المراد تحويله
+   * @param {'auto' | 'en-to-ar' | 'ar-to-en'} [mode='auto'] وضع التحويل
+   * @returns {{ text: string, direction: 'en-to-ar' | 'ar-to-en', changed: boolean }}
+   */
+  function convert(text, mode = 'auto') {
+    if (typeof text !== 'string' || text.length === 0) {
+      return { text: '', direction: 'en-to-ar', changed: false };
+    }
+
+    const direction =
+      mode === 'en-to-ar' || mode === 'ar-to-en'
+        ? mode
+        : detectDirection(text);
+
+    const converted = direction === 'en-to-ar' ? enToAr(text) : arToEn(text);
+
+    return {
+      text: converted,
+      direction,
+      changed: converted !== text
+    };
+  }
+
+  // تصدير الوحدة للبيئة الحالية (Browser / Worker / Node.js)
+  const api = {
+    EN_TO_AR,
+    AR_TO_EN,
+    AR_LIGATURES_TO_EN,
+    detectDirection,
+    detectWrongLayoutWord,
+    enToAr,
+    arToEn,
+    convert
+  };
+
+  root.ArToEnConverter = api;
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/**
+ * content.js
+ * سكربت الصفحة المسؤول عن:
+ * 1. اكتشاف العنصر النشط (input / textarea / contenteditable / نص عادي محدد).
+ * 2. استبدال النص مباشرة مع الحفاظ على موضع المؤشر (Cursor) وتنسيق السطور
+ *    والتوافق مع React / Vue / Lexical (واتساب ويب وفيسبوك) / Draft.js.
+ * 3. نسخ النص المحول للحافظة تلقائياً إذا كان التحديد خارج حقل قابل للتعديل.
+ * 4. عرض إشعار عائم خفيف (Toast) معزول بـ Shadow DOM حتى لا يتأثر بتصميم الموقع.
+ */
+
+(function () {
+  'use strict';
+
+  // منع تكرار التسجيل عند الحقن المتعدد في نفس الصفحة
+  if (window.__arToEnHamedo) {
+    return;
+  }
+
+  const TOAST_HOST_ID = 'ar-to-en-hamedo-toast-host';
+  const FAB_HOST_ID = 'ar-to-en-hamedo-fab-host';
+  let toastTimer = null;
+  let fabTimer = null;
+
+  // حالة التفعيل والتصحيح التلقائي أثناء الكتابة
+  let extensionEnabled = true;
+  let autoTypeEnabled = true;
+  let isAutoReplacing = false;
+  let autoTypeTimer = null;
+  let lastAutoConvertedWord = '';
+
+  if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+    chrome.storage.local.get(
+      { enabled: true, autoTypeEnabled: true },
+      (data) => {
+        extensionEnabled = Boolean(data.enabled);
+        autoTypeEnabled = Boolean(data.autoTypeEnabled);
+      }
+    );
+
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName !== 'local') return;
+      if (changes.enabled) {
+        extensionEnabled = Boolean(changes.enabled.newValue);
+        if (!extensionEnabled) hideSelectionFab();
+      }
+      if (changes.autoTypeEnabled) {
+        autoTypeEnabled = Boolean(changes.autoTypeEnabled.newValue);
+      }
+    });
+  }
+
+  // أنواع <input> التي لا تدعم selectionStart/selectionEnd أو لا يُناسبها التصحيح التلقائي
+  const NON_TEXT_INPUT_TYPES = new Set([
+    'button',
+    'submit',
+    'reset',
+    'checkbox',
+    'radio',
+    'file',
+    'image',
+    'color',
+    'range',
+    'date',
+    'datetime-local',
+    'month',
+    'time',
+    'week',
+    'hidden',
+    'number',
+    'password',
+    'email',
+    'url',
+    'tel'
+  ]);
+
+  /**
+   * التحقق مما إذا كان العنصر حقل إدخال نصي قابل للتعديل.
+   * @param {Element | null} el
+   * @returns {el is HTMLInputElement | HTMLTextAreaElement}
+   */
+  function isEditableTextInput(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.tagName === 'TEXTAREA') {
+      return !el.disabled && !el.readOnly;
+    }
+    if (el.tagName === 'INPUT') {
+      const type = (el.getAttribute('type') || 'text').toLowerCase();
+      return (
+        !NON_TEXT_INPUT_TYPES.has(type) &&
+        !el.disabled &&
+        !el.readOnly &&
+        typeof el.selectionStart === 'number' &&
+        typeof el.selectionEnd === 'number'
+      );
+    }
+    return false;
+  }
+
+  /**
+   * إيجاد أقرب حاوية contenteditable قابلة للتعديل بدءاً من عقدة DOM معينة.
+   * @param {Node | null} node
+   * @returns {HTMLElement | null}
+   */
+  function getContentEditableRoot(node) {
+    if (!node) return null;
+    const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!el) return null;
+
+    const editable = el.closest(
+      '[contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"]'
+    );
+    if (editable && editable.isContentEditable) {
+      return editable;
+    }
+    return el.isContentEditable ? el : null;
+  }
+
+  /**
+   * الحصول على وصف الاتجاه بالعربية للعرض داخل الإشعار.
+   * @param {'en-to-ar' | 'ar-to-en'} direction
+   */
+  function formatDirectionLabel(direction) {
+    return direction === 'en-to-ar' ? 'EN → AR' : 'AR → EN';
+  }
+
+  /**
+   * نسخ النص إلى الحافظة مع بديل احتياطي آمن.
+   * @param {string} text
+   * @returns {Promise<boolean>}
+   */
+  async function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) {
+      // المتابعة للطريقة البديلة
+    }
+
+    try {
+      const active = document.activeElement;
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.top = '-9999px';
+      helper.style.left = '-9999px';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      const ok = document.execCommand('copy');
+      helper.remove();
+      if (active && typeof active.focus === 'function') {
+        active.focus();
+      }
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  /**
+   * عرض إشعار عائم بسيط داخل Shadow DOM لعزله عن أنماط الموقع.
+   * @param {string} title
+   * @param {string} [detail]
+   * @param {'success' | 'info' | 'warn'} [variant='success']
+   */
+  function showToast(title, detail = '', variant = 'success') {
+    if (!document.body) return;
+
+    let host = document.getElementById(TOAST_HOST_ID);
+    if (!host) {
+      host = document.createElement('div');
+      host.id = TOAST_HOST_ID;
+      host.style.cssText =
+        'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:2147483647;pointer-events:none;';
+      host.attachShadow({ mode: 'open' });
+      document.body.appendChild(host);
+    }
+
+    const accentMap = {
+      success: '#10b981',
+      info: '#6366f1',
+      warn: '#f59e0b'
+    };
+    const accent = accentMap[variant] || accentMap.success;
+
+    const shadow = host.shadowRoot;
+    shadow.innerHTML = '';
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .toast {
+        direction: rtl;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+        background: rgba(15, 23, 42, 0.94);
+        color: #f8fafc;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 12px;
+        padding: 9px 14px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        max-width: 340px;
+        font-size: 13px;
+        line-height: 1.4;
+        backdrop-filter: blur(8px);
+        animation: popIn 0.18s ease-out;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: ${accent};
+        flex-shrink: 0;
+        box-shadow: 0 0 10px ${accent};
+      }
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .title {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .detail {
+        color: #cbd5e1;
+        font-size: 11.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 280px;
+      }
+      @keyframes popIn {
+        from { opacity: 0; transform: translateY(8px) scale(0.96); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes fadeOut {
+        from { opacity: 1; transform: translateY(0) scale(1); }
+        to   { opacity: 0; transform: translateY(6px) scale(0.97); }
+      }
+      .toast.leaving {
+        animation: fadeOut 0.2s ease-in forwards;
+      }
+    `;
+
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+
+    const content = document.createElement('div');
+    content.className = 'content';
+
+    const titleEl = document.createElement('span');
+    titleEl.className = 'title';
+    titleEl.textContent = title;
+    content.appendChild(titleEl);
+
+    if (detail) {
+      const detailEl = document.createElement('span');
+      detailEl.className = 'detail';
+      detailEl.textContent = detail;
+      content.appendChild(detailEl);
+    }
+
+    toast.appendChild(dot);
+    toast.appendChild(content);
+    shadow.appendChild(style);
+    shadow.appendChild(toast);
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('leaving');
+      setTimeout(() => {
+        if (host && host.parentNode) {
+          host.remove();
+        }
+      }, 220);
+    }, 1850);
+  }
+
+  /**
+   * تحديث قيمة عنصر <input> أو <textarea> بالطريقة المتوافقة مع React و Vue
+   * عبر الـ prototype setter الأصلي وإطلاق أحداث input/change.
+   * @param {HTMLInputElement | HTMLTextAreaElement} el
+   * @param {string} nextValue
+   * @param {string} insertedText
+   */
+  function setNativeInputValue(el, nextValue, insertedText) {
+    const proto =
+      el.tagName === 'TEXTAREA'
+        ? window.HTMLTextAreaElement.prototype
+        : window.HTMLInputElement.prototype;
+    const descriptor = Object.getOwnPropertyDescriptor(proto, 'value');
+
+    if (descriptor && typeof descriptor.set === 'function') {
+      descriptor.set.call(el, nextValue);
+    } else {
+      el.value = nextValue;
+    }
+
+    el.dispatchEvent(
+      new InputEvent('input', {
+        bubbles: true,
+        cancelable: true,
+        inputType: 'insertReplacementText',
+        data: insertedText
+      })
+    );
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  /**
+   * استبدال النص داخل <input> أو <textarea> مع الحفاظ على موضع المؤشر
+   * وإمكانية التراجع بـ Ctrl+Z.
+   * @param {HTMLInputElement | HTMLTextAreaElement} el
+   * @param {'contextMenu' | 'shortcut'} trigger
+   */
+  function replaceInInput(el, trigger) {
+    const converter = window.ArToEnConverter;
+    const value = el.value;
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    const hasSelection = start !== end;
+
+    if (!hasSelection && trigger !== 'shortcut') {
+      return false;
+    }
+
+    // في حال الضغط على الاختصار دون تحديد نص، نحوّل محتوى الحقل كاملاً
+    const targetStart = hasSelection ? start : 0;
+    const targetEnd = hasSelection ? end : value.length;
+    const original = value.slice(targetStart, targetEnd);
+
+    if (!original) {
+      showToast('لا يوجد نص للتحويل', '', 'warn');
+      return true;
+    }
+
+    const result = converter.convert(original, 'auto');
+    if (!result.changed) {
+      showToast('النص لا يحتاج إلى تحويل', formatDirectionLabel(result.direction), 'warn');
+      return true;
+    }
+
+    // حساب موضع المؤشر الجديد بدقة عند اختلاف الطول (مثلاً "لا" <-> "b")
+    let nextCursor = targetStart + result.text.length;
+    if (!hasSelection) {
+      const beforeCursor = value.slice(0, start);
+      const beforeConverted = converter.convert(beforeCursor, result.direction).text;
+      nextCursor = beforeConverted.length;
+    }
+
+    // تحديد الجزء المستهدف ومحاولة الاستبدال بـ execCommand أولاً (يحافظ على Ctrl+Z)
+    el.focus();
+    el.setSelectionRange(targetStart, targetEnd);
+
+    let replaced = false;
+    try {
+      const before = el.value;
+      const ok = document.execCommand('insertText', false, result.text);
+      if (ok && el.value !== before) {
+        replaced = true;
+      }
+    } catch (err) {
+      replaced = false;
+    }
+
+    // بديل احتياطي إن رفض المتصفح أو المحرر execCommand
+    if (!replaced) {
+      const nextValue =
+        value.slice(0, targetStart) + result.text + value.slice(targetEnd);
+      setNativeInputValue(el, nextValue, result.text);
+    }
+
+    // استعادة التحديد (ليسهل التبديل العكسي فوراً) أو موضع المؤشر الأصلي
+    if (hasSelection) {
+      el.setSelectionRange(targetStart, targetStart + result.text.length);
+    } else {
+      el.setSelectionRange(nextCursor, nextCursor);
+    }
+
+    showToast(
+      `تم التصحيح (${formatDirectionLabel(result.direction)})`,
+      previewText(result.text),
+      'success'
+    );
+    return true;
+  }
+
+  /**
+   * حساب عدد الأحرف قبل موضع المؤشر داخل حاوية contenteditable
+   * (يستخدم عند التحويل الكامل دون تحديد).
+   * @param {HTMLElement} root
+   * @param {Range} currentRange
+   */
+  function getCharacterOffsetBefore(root, currentRange) {
+    try {
+      const pre = document.createRange();
+      pre.selectNodeContents(root);
+      pre.setEnd(currentRange.startContainer, currentRange.startOffset);
+      return pre.toString();
+    } catch (err) {
+      return '';
+    }
+  }
+
+  /**
+   * وضع المؤشر عند إزاحة حرفية محددة داخل حاوية contenteditable.
+   * @param {HTMLElement} root
+   * @param {number} targetOffset
+   */
+  function restoreCaretByOffset(root, targetOffset) {
+    const sel = window.getSelection();
+    if (!sel) return;
+
+    let remaining = Math.max(0, targetOffset);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node = walker.nextNode();
+
+    while (node) {
+      const len = node.nodeValue ? node.nodeValue.length : 0;
+      if (remaining <= len) {
+        const range = document.createRange();
+        range.setStart(node, remaining);
+        range.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(range);
+        return;
+      }
+      remaining -= len;
+      node = walker.nextNode();
+    }
+
+    // إذا تجاوزت الإزاحة النهاية، نضع المؤشر في آخر عنصر
+    const endRange = document.createRange();
+    endRange.selectNodeContents(root);
+    endRange.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(endRange);
+  }
+
+  /**
+   * إدراج نص داخل عنصر contenteditable مع الحفاظ على فواصل الأسطر
+   * والتوافق الكامل مع محررات الويب الحديثة (WhatsApp Web / Facebook / Gmail).
+   * @param {string} text
+   */
+  function insertTextPreservingLines(text) {
+    const lines = text.split(/\r?\n/);
+    if (lines.length === 1) {
+      return document.execCommand('insertText', false, lines[0]);
+    }
+
+    let ok = true;
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].length > 0) {
+        ok = document.execCommand('insertText', false, lines[i]) && ok;
+      } else if (i === 0) {
+        // حذف التحديد الأصلي إن بدأ النص بسطر فارغ
+        document.execCommand('delete', false, null);
+      }
+      if (i < lines.length - 1) {
+        // insertLineBreak يحافظ على السطر الجديد بدون إنشاء فقرات إضافية مفرطة
+        document.execCommand('insertLineBreak', false, null);
+      }
+    }
+    return ok;
+  }
+
+  /**
+   * استبدال النص داخل عنصر contenteditable.
+   * @param {HTMLElement} editableEl
+   * @param {Selection} sel
+   * @param {'contextMenu' | 'shortcut'} trigger
+   */
+  function replaceInContentEditable(editableEl, sel, trigger) {
+    const converter = window.ArToEnConverter;
+    const hasSelection = !sel.isCollapsed && sel.rangeCount > 0;
+
+    if (!hasSelection && trigger !== 'shortcut') {
+      return false;
+    }
+
+    let original = '';
+    let beforeCursorText = '';
+    let savedRange = null;
+
+    if (hasSelection) {
+      savedRange = sel.getRangeAt(0).cloneRange();
+      original = sel.toString();
+    } else {
+      // الضغط على الاختصار داخل محرر دون تحديد نص: نحوّل محتوى المحرر بالكامل
+      if (sel.rangeCount > 0) {
+        beforeCursorText = getCharacterOffsetBefore(editableEl, sel.getRangeAt(0));
+      }
+      savedRange = document.createRange();
+      savedRange.selectNodeContents(editableEl);
+      original = savedRange.toString();
+    }
+
+    if (!original || !original.trim()) {
+      showToast('لا يوجد نص للتحويل', '', 'warn');
+      return true;
+    }
+
+    const result = converter.convert(original, 'auto');
+    if (!result.changed) {
+      showToast('النص لا يحتاج إلى تحويل', formatDirectionLabel(result.direction), 'warn');
+      return true;
+    }
+
+    // التركيز على المحرر واستعادة التحديد بدقة
+    editableEl.focus();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+
+    let inserted = false;
+    try {
+      inserted = insertTextPreservingLines(result.text);
+    } catch (err) {
+      inserted = false;
+    }
+
+    // بديل احتياطي عبر لصق افتراضي (ClipboardEvent) أو تعديل النطاق المباشر
+    if (!inserted) {
+      try {
+        const dt = new DataTransfer();
+        dt.setData('text/plain', result.text);
+        const pasteEvt = new ClipboardEvent('paste', {
+          bubbles: true,
+          cancelable: true,
+          clipboardData: dt
+        });
+        const handled = !editableEl.dispatchEvent(pasteEvt);
+        if (handled) {
+          inserted = true;
+        }
+      } catch (err) {
+        inserted = false;
+      }
+    }
+
+    if (!inserted) {
+      // آخر حل للمحررات البسيطة فقط
+      const range = sel.rangeCount > 0 ? sel.getRangeAt(0) : savedRange;
+      range.deleteContents();
+      const frag = document.createDocumentFragment();
+      const lines = result.text.split(/\r?\n/);
+      lines.forEach((line, idx) => {
+        if (line) frag.appendChild(document.createTextNode(line));
+        if (idx < lines.length - 1) frag.appendChild(document.createElement('br'));
+      });
+      range.insertNode(frag);
+      range.collapse(false);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      editableEl.dispatchEvent(
+        new InputEvent('input', {
+          bubbles: true,
+          inputType: 'insertReplacementText',
+          data: result.text
+        })
+      );
+    } else if (!hasSelection && beforeCursorText) {
+      // إعادة موضع المؤشر بدقة عند التحويل الكامل دون تحديد
+      const convertedBefore = converter.convert(beforeCursorText, result.direction).text;
+      restoreCaretByOffset(editableEl, convertedBefore.length);
+    }
+
+    showToast(
+      `تم التصحيح (${formatDirectionLabel(result.direction)})`,
+      previewText(result.text),
+      'success'
+    );
+    return true;
+  }
+
+  /**
+   * اختصار النص المعروض في الإشعار ليبقى أنيقاً وواضحاً.
+   * @param {string} text
+   */
+  function previewText(text) {
+    const clean = text.replace(/\s+/g, ' ').trim();
+    return clean.length > 44 ? `${clean.slice(0, 44)}…` : clean;
+  }
+
+  /**
+   * معالجة النص المحدد خارج حقول الإدخال (نسخ النتيجة إلى الحافظة).
+   * @param {string} text
+   */
+  async function handleReadOnlySelection(text) {
+    const converter = window.ArToEnConverter;
+    const result = converter.convert(text, 'auto');
+
+    if (!result.changed) {
+      showToast('النص لا يحتاج إلى تحويل', formatDirectionLabel(result.direction), 'warn');
+      return;
+    }
+
+    const copied = await copyToClipboard(result.text);
+    if (copied) {
+      showToast(
+        `تم التحويل والنسخ (${formatDirectionLabel(result.direction)})`,
+        previewText(result.text),
+        'info'
+      );
+    } else {
+      showToast(
+        `النص المحول (${formatDirectionLabel(result.direction)})`,
+        previewText(result.text),
+        'info'
+      );
+    }
+  }
+
+  /**
+   * التنفيذ الرئيسي لعملية التحويل.
+   * @param {'contextMenu' | 'shortcut'} trigger
+   * @param {string} [fallbackSelection='']
+   */
+  function executeFlip(trigger, fallbackSelection = '') {
+    if (!window.ArToEnConverter) {
+      return;
+    }
+
+    const activeEl = document.activeElement;
+    const sel = window.getSelection();
+
+    // 1. حقول input و textarea
+    if (isEditableTextInput(activeEl)) {
+      replaceInInput(activeEl, trigger);
+      return;
+    }
+
+    // 2. عناصر contenteditable (واتساب ويب، فيسبوك، جيميل، إلخ)
+    const editableFromSel = sel && sel.rangeCount > 0
+      ? getContentEditableRoot(sel.anchorNode)
+      : null;
+    const editableFromActive = getContentEditableRoot(activeEl);
+    const editableEl = editableFromSel || editableFromActive;
+
+    if (editableEl && sel) {
+      replaceInContentEditable(editableEl, sel, trigger);
+      return;
+    }
+
+    // 3. نص عادي محدد للقراءة فقط: تحويل ونسخ للحافظة
+    const selectedText = (sel && sel.toString()) || fallbackSelection;
+    if (selectedText && selectedText.trim()) {
+      handleReadOnlySelection(selectedText);
+      return;
+    }
+
+    // لا يوجد نص محدد ولا حقل إدخال نشط
+    if (trigger === 'shortcut') {
+      showToast('حدد نصاً أو ضع المؤشر داخل حقل إدخال', '', 'warn');
+    }
+  }
+
+  /**
+   * محاولة التصحيح التلقائي لآخر كلمة قبل المؤشر داخل <input> أو <textarea>.
+   * @param {HTMLInputElement | HTMLTextAreaElement} el
+   * @param {boolean} afterSpace هل تم الضغط على مسافة بعد الكلمة
+   */
+  function tryAutoFixInput(el, afterSpace) {
+    const converter = window.ArToEnConverter;
+    if (!converter || typeof converter.detectWrongLayoutWord !== 'function') return;
+    if (typeof el.selectionStart !== 'number' || el.selectionStart !== el.selectionEnd) return;
+
+    const caret = el.selectionStart;
+    const before = el.value.slice(0, caret);
+
+    // استخراج الكلمة الأخيرة (مع المسافة إن وُجدت)
+    const match = afterSpace
+      ? before.match(/(\S+)(\s)$/)
+      : before.match(/(\S+)$/);
+    if (!match) return;
+
+    const word = match[1];
+    const trailing = afterSpace ? match[2] : '';
+
+    if (word === lastAutoConvertedWord) return;
+
+    const dir = converter.detectWrongLayoutWord(word);
+    if (!dir) return;
+
+    const result = converter.convert(word, dir);
+    if (!result.changed) return;
+
+    const wordStart = caret - word.length - trailing.length;
+    const wordEnd = caret - trailing.length;
+
+    isAutoReplacing = true;
+    try {
+      lastAutoConvertedWord = result.text;
+      el.setSelectionRange(wordStart, wordEnd);
+      let ok = false;
+      try {
+        const prev = el.value;
+        ok = document.execCommand('insertText', false, result.text) && el.value !== prev;
+      } catch (err) {
+        ok = false;
+      }
+      if (!ok) {
+        const nextVal =
+          el.value.slice(0, wordStart) + result.text + el.value.slice(wordEnd);
+        setNativeInputValue(el, nextVal, result.text);
+      }
+      const nextCaret = wordStart + result.text.length + trailing.length;
+      el.setSelectionRange(nextCaret, nextCaret);
+    } finally {
+      isAutoReplacing = false;
+    }
+  }
+
+  /**
+   * محاولة التصحيح التلقائي لآخر كلمة قبل المؤشر داخل عنصر contenteditable.
+   * @param {HTMLElement} editableEl
+   * @param {boolean} afterSpace
+   */
+  function tryAutoFixContentEditable(editableEl, afterSpace) {
+    const converter = window.ArToEnConverter;
+    if (!converter || typeof converter.detectWrongLayoutWord !== 'function') return;
+
+    const sel = window.getSelection();
+    if (!sel || !sel.isCollapsed || sel.rangeCount === 0) return;
+
+    const range = sel.getRangeAt(0);
+    const node = range.startContainer;
+    if (node.nodeType !== Node.TEXT_NODE) return;
+
+    const textBefore = (node.nodeValue || '').slice(0, range.startOffset);
+    const match = afterSpace
+      ? textBefore.match(/(\S+)(\s)$/)
+      : textBefore.match(/(\S+)$/);
+    if (!match) return;
+
+    const word = match[1];
+    const trailing = afterSpace ? match[2] : '';
+
+    if (word === lastAutoConvertedWord) return;
+
+    const dir = converter.detectWrongLayoutWord(word);
+    if (!dir) return;
+
+    const result = converter.convert(word, dir);
+    if (!result.changed) return;
+
+    const wordStart = range.startOffset - word.length - trailing.length;
+    const wordEnd = range.startOffset - trailing.length;
+    if (wordStart < 0) return;
+
+    isAutoReplacing = true;
+    try {
+      lastAutoConvertedWord = result.text;
+      const wordRange = document.createRange();
+      wordRange.setStart(node, wordStart);
+      wordRange.setEnd(node, wordEnd);
+      sel.removeAllRanges();
+      sel.addRange(wordRange);
+      document.execCommand('insertText', false, result.text);
+
+      // إعادة المؤشر لما بعد المسافة إن كانت موجودة
+      if (trailing.length > 0 && sel.rangeCount > 0) {
+        const cur = sel.getRangeAt(0);
+        if (
+          cur.startContainer.nodeType === Node.TEXT_NODE &&
+          cur.startOffset + trailing.length <= (cur.startContainer.nodeValue || '').length
+        ) {
+          const afterRange = document.createRange();
+          afterRange.setStart(cur.startContainer, cur.startOffset + trailing.length);
+          afterRange.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(afterRange);
+        }
+      }
+    } finally {
+      isAutoReplacing = false;
+    }
+  }
+
+  /**
+   * مستمع الكتابة التلقائي: يصحح الكلمة فور الضغط على المسافة أو بعد توقف لحظي (700ms)
+   * أثناء البحث أو الكتابة في أي موقع.
+   */
+  document.addEventListener(
+    'input',
+    (event) => {
+      if (!extensionEnabled || !autoTypeEnabled || isAutoReplacing) return;
+      if (event.isComposing) return;
+
+      // تجاهل الحذف حتى لا نعيد تحويل كلمة تراجع المستخدم عنها
+      if (
+        event.inputType &&
+        (event.inputType.startsWith('delete') || event.inputType === 'historyUndo')
+      ) {
+        clearTimeout(autoTypeTimer);
+        lastAutoConvertedWord = '';
+        return;
+      }
+
+      const target = event.target;
+      const isInput = isEditableTextInput(target);
+      const editableEl = !isInput ? getContentEditableRoot(target) : null;
+      if (!isInput && !editableEl) return;
+
+      clearTimeout(autoTypeTimer);
+
+      // عند كتابة مسافة أو سطر جديد، نتحقق فوراً من الكلمة السابقة
+      const typedSpace =
+        event.data === ' ' ||
+        event.data === '\u00A0' ||
+        event.inputType === 'insertLineBreak' ||
+        event.inputType === 'insertParagraph';
+
+      if (typedSpace) {
+        if (isInput) {
+          tryAutoFixInput(target, true);
+        } else {
+          tryAutoFixContentEditable(editableEl, true);
+        }
+        return;
+      }
+
+      // عند البحث أو التوقف عن الكتابة للحظة، نصحح الكلمة الحالية تلقائياً
+      autoTypeTimer = setTimeout(() => {
+        if (!extensionEnabled || !autoTypeEnabled || isAutoReplacing) return;
+        if (isInput && document.activeElement === target) {
+          tryAutoFixInput(target, false);
+        } else if (editableEl && editableEl.contains(document.activeElement)) {
+          tryAutoFixContentEditable(editableEl, false);
+        }
+      }, 700);
+    },
+    true
+  );
+
+  /**
+   * إخفاء الأيقونة العائمة لتحديد النص.
+   */
+  function hideSelectionFab() {
+    clearTimeout(fabTimer);
+    const host = document.getElementById(FAB_HOST_ID);
+    if (host && host.parentNode) {
+      host.remove();
+    }
+  }
+
+  /**
+   * إظهار أيقونة عائمة صغيرة بالقرب من النص المحدد لتحويله بنقرة واحدة.
+   * @param {number} left
+   * @param {number} top
+   * @param {string} selectedText
+   */
+  function showSelectionFab(left, top, selectedText) {
+    if (!document.body || !extensionEnabled) return;
+
+    let host = document.getElementById(FAB_HOST_ID);
+    if (!host) {
+      host = document.createElement('div');
+      host.id = FAB_HOST_ID;
+      host.style.cssText =
+        'position:fixed;z-index:2147483646;pointer-events:auto;';
+      host.attachShadow({ mode: 'open' });
+      document.body.appendChild(host);
+    }
+
+    // ضبط الموقع ليبقى داخل حدود الشاشة دائماً
+    const btnSize = 30;
+    const clampedLeft = Math.min(
+      Math.max(8, left),
+      window.innerWidth - btnSize - 8
+    );
+    const clampedTop = Math.min(
+      Math.max(8, top),
+      window.innerHeight - btnSize - 8
+    );
+
+    host.style.left = `${clampedLeft}px`;
+    host.style.top = `${clampedTop}px`;
+
+    const shadow = host.shadowRoot;
+    shadow.innerHTML = '';
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .fab {
+        width: 30px;
+        height: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 9px;
+        background: linear-gradient(135deg, #6366f1, #14b8a6);
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
+        padding: 0;
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
+        animation: fabPop 0.14s ease-out;
+      }
+      .fab:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 22px rgba(99, 102, 241, 0.45);
+      }
+      .fab:active {
+        transform: scale(0.96);
+      }
+      @keyframes fabPop {
+        from { opacity: 0; transform: scale(0.8); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+    `;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fab';
+    btn.title = 'شقلب النص المحدد (AR ↔ EN)';
+    btn.setAttribute('aria-label', 'شقلب النص المحدد');
+    btn.innerHTML =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-4-4"/><path d="M19 16H5l4 4"/></svg>';
+
+    // mousedown + preventDefault يحافظ على التحديد والتركيز داخل الحقل قبل التنفيذ
+    btn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      hideSelectionFab();
+      executeFlip('contextMenu', selectedText);
+    });
+
+    shadow.appendChild(style);
+    shadow.appendChild(btn);
+  }
+
+  /**
+   * فحص التحديد الحالي وعرض الأيقونة العائمة في المكان المناسب.
+   */
+  function updateSelectionFab() {
+    if (!extensionEnabled) {
+      hideSelectionFab();
+      return;
+    }
+
+    const activeEl = document.activeElement;
+
+    // 1. تحديد داخل <input> أو <textarea>
+    if (isEditableTextInput(activeEl)) {
+      const start = activeEl.selectionStart;
+      const end = activeEl.selectionEnd;
+      if (typeof start === 'number' && typeof end === 'number' && end > start) {
+        const selected = activeEl.value.slice(start, end);
+        if (selected.trim().length > 0) {
+          const rect = activeEl.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            showSelectionFab(rect.left + 4, rect.top - 36, selected);
+            return;
+          }
+        }
+      }
+      hideSelectionFab();
+      return;
+    }
+
+    // 2. تحديد داخل الصفحة أو عنصر contenteditable
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+      hideSelectionFab();
+      return;
+    }
+
+    const text = sel.toString();
+    if (!text || !text.trim()) {
+      hideSelectionFab();
+      return;
+    }
+
+    const range = sel.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    if (!rect || (rect.width === 0 && rect.height === 0)) {
+      hideSelectionFab();
+      return;
+    }
+
+    const topPos = rect.top > 44 ? rect.top - 36 : rect.bottom + 8;
+    showSelectionFab(rect.right - 15, topPos, text);
+  }
+
+  function scheduleSelectionFab() {
+    clearTimeout(fabTimer);
+    fabTimer = setTimeout(updateSelectionFab, 120);
+  }
+
+  document.addEventListener('mouseup', scheduleSelectionFab, true);
+  document.addEventListener('keyup', (e) => {
+    if (e.key === 'Escape') {
+      hideSelectionFab();
+      return;
+    }
+    if (e.shiftKey || e.key === 'a' || e.key === 'A') {
+      scheduleSelectionFab();
+    }
+  }, true);
+  document.addEventListener('mousedown', (e) => {
+    const host = document.getElementById(FAB_HOST_ID);
+    if (host && e.target !== host) {
+      hideSelectionFab();
+    }
+  }, true);
+  window.addEventListener('scroll', hideSelectionFab, { passive: true, capture: true });
+
+  // تصدير واجهة التحكم لاستدعائها مباشرة من background.js
+  window.__arToEnHamedo = {
+    handleContextMenu(fallbackSelection) {
+      executeFlip('contextMenu', fallbackSelection);
+    },
+    handleShortcut() {
+      // في حال وجود إطارات متعددة (iframes)، يعمل الإطار الذي يمتلك التركيز فقط
+      if (!document.hasFocus()) {
+        return;
+      }
+      executeFlip('shortcut');
+    }
+  };
+})();
