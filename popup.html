@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AR to EN (hamedo)</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- الشريط العلوي -->
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="AR to EN (hamedo)" class="brand-icon" />
+        <div class="brand-text">
+          <h1 class="brand-title">AR to EN <span class="brand-tag">(hamedo)</span></h1>
+          <p class="brand-subtitle" id="statusText">الإضافة مفعّلة وجاهزة</p>
+        </div>
+      </div>
+
+      <label class="toggle" title="تفعيل أو تعطيل الإضافة">
+        <input type="checkbox" id="enableToggle" checked />
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </label>
+    </header>
+
+    <!-- شريط اختيار اتجاه التحويل -->
+    <section class="mode-bar" aria-label="وضع التحويل">
+      <button type="button" class="mode-btn active" data-mode="auto">تلقائي</button>
+      <button type="button" class="mode-btn" data-mode="en-to-ar">EN → AR</button>
+      <button type="button" class="mode-btn" data-mode="ar-to-en">AR → EN</button>
+    </section>
+
+    <!-- خيار التصحيح التلقائي أثناء الكتابة والبحث -->
+    <label class="auto-fix-row" for="autoTypeToggle">
+      <div class="auto-fix-info">
+        <span class="auto-fix-title">التصحيح التلقائي أثناء الكتابة والبحث</span>
+        <span class="auto-fix-desc">يعدّل النص تلقائياً عند الكتابة بلغة خاطئة</span>
+      </div>
+      <span class="toggle toggle-sm">
+        <input type="checkbox" id="autoTypeToggle" checked />
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </span>
+    </label>
+
+    <!-- منطقة النص الأصلي -->
+    <section class="card">
+      <div class="card-header">
+        <label for="inputText" class="card-label">النص الأصلي</label>
+        <div class="card-actions">
+          <span class="char-count" id="charCount">0 حرف</span>
+          <button type="button" class="mini-btn" id="pasteBtn" title="لصق من الحافظة">لصق</button>
+          <button type="button" class="mini-btn danger" id="clearBtn" title="مسح النص">مسح</button>
+        </div>
+      </div>
+      <textarea
+        id="inputText"
+        class="text-area"
+        dir="auto"
+        rows="4"
+        placeholder="اكتب أو الصق النص هنا ليتم تصحيحه فوراً..."
+        spellcheck="false"
+      ></textarea>
+    </section>
+
+    <!-- مؤشر الاتجاه وزر التبديل -->
+    <div class="divider-row">
+      <div class="direction-pill" id="directionBadge">
+        <span class="pill-dot"></span>
+        <span id="directionLabel">في انتظار إدخال نص...</span>
+      </div>
+      <button type="button" class="swap-btn" id="swapBtn" title="نقل الناتج إلى خانة الإدخال" aria-label="تبديل">
+        ⇅
+      </button>
+    </div>
+
+    <!-- منطقة النتيجة -->
+    <section class="card output-card">
+      <div class="card-header">
+        <label for="outputText" class="card-label">النص المصحح</label>
+        <button type="button" class="copy-btn" id="copyBtn" disabled>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+          <span id="copyBtnText">نسخ النتيجة</span>
+        </button>
+      </div>
+      <textarea
+        id="outputText"
+        class="text-area output"
+        dir="auto"
+        rows="4"
+        readonly
+        placeholder="ستظهر النتيجة هنا تلقائياً..."
+        spellcheck="false"
+      ></textarea>
+    </section>
+
+    <!-- التذييل ومعلومات الاختصار والخصوصية -->
+    <footer class="footer">
+      <button type="button" class="shortcut-chip" id="shortcutBtn" title="اضغط لفتح صفحة تعديل الاختصارات">
+        <span>الاختصار:</span>
+        <kbd id="shortcutKey">Alt+Q</kbd>
+      </button>
+      <span class="shortcut-chip omnibox-hint" title="في شريط العناوين اكتب ar ثم مسافة">
+        <span>شريط العناوين:</span>
+        <kbd>ar</kbd>
+      </span>
+      <span class="privacy-badge" title="لا يتم إرسال أي بيانات خارج جهازك">
+        <span class="privacy-dot"></span>
+        محلي 100%
+      </span>
+    </footer>
+  </div>
+
+  <!-- استخدام نفس وحدة التحويل المستقلة -->
+  <script src="converter.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
